@@ -1,0 +1,38 @@
+name: Build launcher
+on:
+  push:
+  workflow_dispatch:
+
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            name: windows
+            mode: --onefile
+          - os: ubuntu-latest
+            name: linux
+            mode: --onefile
+          - os: macos-latest
+            name: macos
+            mode: --onedir
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.13"
+      - run: pip install minecraft-launcher-lib pyinstaller
+      - run: pyinstaller ${{ matrix.mode }} --windowed --collect-data minecraft_launcher_lib --name MorattiLauncher morattilauncher.py
+      - if: matrix.name == 'linux'
+        run: tar -czf MorattiLauncher-linux.tar.gz -C dist MorattiLauncher
+      - if: matrix.name == 'macos'
+        run: tar -czf MorattiLauncher-macos.tar.gz -C dist MorattiLauncher.app
+      - uses: actions/upload-artifact@v7
+        with:
+          name: MorattiLauncher-${{ matrix.name }}
+          path: |
+            dist/MorattiLauncher.exe
+            MorattiLauncher-*.tar.gz
