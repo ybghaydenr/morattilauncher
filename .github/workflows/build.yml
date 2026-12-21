@@ -15,9 +15,6 @@ jobs:
           - os: ubuntu-latest
             name: linux
             mode: --onefile
-          - os: macos-latest
-            name: macos
-            mode: --onedir
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v7
