@@ -12,7 +12,7 @@ jobs:
           - os: windows-latest
             name: windows
             mode: --onefile
-          - os: ubuntu-latest
+          - os: ubuntu-24.04
             name: linux
             mode: --onefile
     runs-on: ${{ matrix.os }}
